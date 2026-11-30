@@ -1,0 +1,6 @@
+#Librerías necesarias
+flask
+flask-cors
+psycopg2-binary
+requests
+gunicorn

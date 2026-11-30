@@ -1,0 +1,18 @@
+# Blueprint de Render: describe el servicio del backend como código (Infrastructure as Code).
+# Render lo lee del repositorio con "New > Blueprint". También se puede crear a mano desde el panel.
+services:
+  - type: web
+    name: juegos-backend
+    runtime: docker          # usa el Dockerfile de la P2B
+    rootDir: backend         # carpeta donde está el Dockerfile
+    plan: free
+    region: frankfurt        # la más cercana a España
+    healthCheckPath: /api/salud
+    envVars:
+      # Cadena de conexión de Neon. sync: false = Render la pide al crear el servicio
+      # y no se guarda en el repositorio.
+      - key: DATABASE_URL
+        sync: false
+      # URL del frontend en Cloudflare Pages, para CORS (p. ej. https://juegos.pages.dev)
+      - key: FRONTEND_URL
+        sync: false
