@@ -1,0 +1,3 @@
+# Ficheros que no se copian a la imagen
+node_modules
+dist
